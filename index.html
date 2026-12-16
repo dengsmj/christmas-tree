@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" href="data:,">
-  <title>noel.js — Merry Christmas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <title>Merry Christmas 🎄 手势圣诞树</title>
+  <meta name="description" content="一棵可以挥手控制的圣诞树：换上你的照片、写下祝福，生成专属链接送给想送的人。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="送你一棵圣诞树 🎄">
+  <meta property="og:description" content="可以挥手控制的圣诞树，点开看看为你定制的祝福。">
+  <meta property="og:image" content="https://xiaoman-web.go.altare.global/og.jpg">
+  <meta property="og:url" content="https://xiaoman-web.go.altare.global/">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     // Built-in LZMA decoder + lazy local asset loader for MediaPipe gesture tracking
     function lzma(s){let p=13,R=4294967295,C=0;const d=s[0],lc=d%9,lp=(d/9|0)%5,pb=d/45|0;let n=0;for(let i=12;i>4;i--)n=n*256+s[i];const o=new Uint8Array(n),P=k=>new Uint16Array(k).fill(1024),M=P(192),I=P(12),G0=P(12),G1=P(12),G2=P(12),L0=P(192),T=P(768<<lc+lp),S=P(256),D=P(115),A=P(16),ML=[P(2),P(256),P(256),P(256)],RL=[P(2),P(256),P(256),P(256)];p++;for(let i=0;i<4;i++)C=C*256+s[p++];const N=()=>{if(R<16777216){R*=256;C=C*256+s[p++]}},b=(q,i)=>{const v=q[i],B=(R>>>11)*v;let r;if(C<B){R=B;q[i]=v+(2048-v>>>5);r=0}else{R-=B;C-=B;q[i]=v-(v>>>5);r=1}N();return r},t=(q,o,k)=>{let m=1;for(let i=0;i<k;i++)m=(m<<1)+b(q,o+m);return m-(1<<k)},v=(q,o,k)=>{let m=1,y=0;for(let i=0;i<k;i++){const x=b(q,o+m);m=(m<<1)+x;y|=x<<i}return y},len=(L,ps)=>b(L[0],0)?b(L[0],1)?16+t(L[3],0,8):8+t(L[2],ps<<3,3):t(L[1],ps<<3,3);let x=0,st=0,r0=0,r1=0,r2=0,r3=0;const pm=(1<<pb)-1,lm=(1<<lp)-1;while(x<n){const ps=x&pm;if(!b(M,(st<<4)+ps)){const pr=x?o[x-1]:0,base=768*(((x&lm)<<lc)+(pr>>>8-lc));let y=1;if(st>=7){let mb=o[x-r0-1];do{const mt=mb>>7&1;mb<<=1;const z=b(T,base+((1+mt)<<8)+y);y=y<<1|z;if(mt!==z)break}while(y<256)}while(y<256)y=y<<1|b(T,base+y);o[x++]=y-256;st=st<4?0:st<10?st-3:st-6;continue}let l;if(b(I,st)){if(!b(G0,st)){if(!b(L0,(st<<4)+ps)){st=st<7?9:11;o[x]=o[x-r0-1];x++;continue}}else{let q;if(!b(G1,st))q=r1;else{if(!b(G2,st))q=r2;else{q=r3;r3=r2}r2=r1}r1=r0;r0=q}l=len(RL,ps);st=st<7?8:11}else{r3=r2;r2=r1;r1=r0;l=len(ML,ps);st=st<7?7:10;const sl=t(S,Math.min(l,3)<<6,6);if(sl<4)r0=sl;else{const k=(sl>>>1)-1;let q=(2|sl&1)*2**k;if(sl<14)q+=v(D,q-sl,k);else{let y=0;for(let i=0;i<k-4;i++){R=R>>>1;let z=0;if(C>=R){C-=R;z=1}y=y*2+z;N()}q+=y*16+v(A,0,4)}r0=q}if(r0===4294967295)break}for(let e=Math.min(x+l+2,n);x<e;x++)o[x]=o[x-r0-1]}return o}
@@ -1144,6 +1151,18 @@
       <button class="pbtn" id="exportBtn">导出可分享 HTML 文件</button>
       <div style="font-size:11px;color:var(--muted);line-height:1.5;">
         提示：导出的单个 HTML 会打包当前照片、祝福语和音乐，对方双击即可离线打开。
+      </div>
+      <div class="divider"></div>
+      <button class="pbtn" id="shareLinkBtn">生成专属分享链接</button>
+      <div id="shareLinkBox" style="display:none;margin-top:8px;">
+        <input class="text-input" id="shareLinkInput" type="text" readonly>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button class="pbtn subtle" id="copyShareLinkBtn" style="flex:1;">复制链接</button>
+          <button class="pbtn subtle" id="openShareLinkBtn" style="flex:1;">打开预览</button>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.5;">
+        把你当前的照片、祝福语和音乐存到服务器，生成一个专属链接发给对方，对方点开就是你定制的这棵树（只读版）。
       </div>
     </div>
   </section>
@@ -4044,8 +4063,8 @@ async function toggleGesture() {
     return;
   }
   if (handLoading) return;
-  // 单文件分享版里没有手势引擎（assets 8MB 未内联），直接说清楚，别让人以为是坏了
-  if (document.body.classList.contains('share-mode')) {
+  // 单文件分享版（file:// 打开导出的 HTML）没有手势引擎；服务器上的分享链接带完整 assets，可以用手势
+  if (location.protocol === 'file:' && document.body.classList.contains('share-mode')) {
     showToast('分享版是单个 HTML，没带手势引擎；手势要用完整文件夹（双击「启动圣诞树.bat」）');
     return;
   }
@@ -4061,7 +4080,7 @@ async function toggleGesture() {
   gestureBtn.classList.add('loading');
   gestureLabel.textContent = '加载中';
   try {
-    const mod = await import('./assets/gesture.703f6b6158.js');
+    const mod = await import(location.pathname.startsWith('/s/') ? '/assets/gesture.703f6b6158.js' : './assets/gesture.703f6b6158.js');
     handTracker = await mod.HandTracker.start(gestureVideo);
     gesturePreview.classList.add('open');
   if (hintEl) hintEl.textContent = '手势：左右移动转动 · 握拳聚合 · 张开散开 · 捏合看照片';
@@ -4071,6 +4090,10 @@ async function toggleGesture() {
     gestureBtn.classList.add('active');
     gestureLabel.textContent = '手势开';
     showToast('手势已开启：握拳聚合 · 张开散开 · 捏合看照片');
+    try {
+      const m = location.pathname.match(/^\/s\/([A-Za-z0-9_-]+)/);
+      if (m) fetch('/api/stat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: m[1], event: 'gesture' }), keepalive: true }).catch(() => {});
+    } catch (e) {}
   } catch (err) {
     console.error(err);
     // 直接双击 HTML 打开（file://）时浏览器不允许加载本地模块，只有本地服务才能跑手势
@@ -4320,8 +4343,19 @@ const BASS_MAP = {
 };
 
 let audioUnlocked = false;
-window.addEventListener('pointerdown', () => { if (!audioUnlocked) { audioUnlocked = true; ensureAudio(); } }, { once: true });
-window.addEventListener('touchstart', () => { if (!audioUnlocked) { audioUnlocked = true; ensureAudio(); } }, { once: true, passive: true });
+let musicWanted = true; // 音乐默认开；用户手动关掉后不再自动开
+function unlockAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  ensureAudio();
+  if (musicWanted) {
+    if (!isMusicOn) setMusic(true);
+    else if (customAudioEl) customAudioEl.play().catch(() => {});
+    else if (!musicTimer) scheduleNote();
+  }
+}
+window.addEventListener('pointerdown', unlockAudio, { once: true });
+window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
 
 function ensureAudio() {
   if (!audioCtx) {
@@ -4382,7 +4416,8 @@ function scheduleNote() {
 const musicBtn = document.getElementById('musicBtn');
 const audioNameHint = document.getElementById('audioNameHint');
 
-function setMusic(on) {
+function setMusic(on, manual) {
+  if (manual) musicWanted = on;
   isMusicOn = on;
   musicBtn.classList.toggle('active', on);
   if (customAudioEl) {
@@ -4399,7 +4434,9 @@ function setMusic(on) {
   }
 }
 
-musicBtn.addEventListener('click', () => setMusic(!isMusicOn));
+musicBtn.addEventListener('click', () => setMusic(!isMusicOn, true));
+// 音乐默认打开（浏览器不允许无交互自动出声时，首次触摸/点击会自动续上）
+setMusic(true);
 
 document.getElementById('uploadAudioBtn').addEventListener('click', () => document.getElementById('audioInput').click());
 document.getElementById('audioInput').addEventListener('change', (e) => {
@@ -4524,6 +4561,70 @@ document.getElementById('exportBtn').addEventListener('click', async () => {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
   showToast((exportReadonly ? '已导出只读分享版 christmas-gift.html' : '已导出完整克隆版 christmas-tree.html') + '，双击即可离线查看');
 });
+
+
+// ── 专属分享链接：把当前定制存到服务器，生成 /s/<id> 链接 ──────────────
+(() => {
+  const btn = document.getElementById('shareLinkBtn');
+  if (!btn) return;
+  const box = document.getElementById('shareLinkBox');
+  const input = document.getElementById('shareLinkInput');
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    const oldText = btn.textContent;
+    btn.textContent = '生成中…';
+    try {
+      const shrunk = await Promise.all(cards.map(async (c) => ({
+        type: c.type,
+        src: c.type === 'image' ? await shrinkDataUrl(c.src, 1280, 0.82) : c.src,
+        caption: c.caption || '',
+      })));
+      const payload = {
+        greeting: greetingInput.value || '',
+        note: (typeof readNote === 'function' ? readNote() : null),
+        showCode: toggleCodeBtn.classList.contains('on'),
+        cards: shrunk,
+        audio: customAudioDataUrl ? { name: customAudioName, src: customAudioDataUrl } : null,
+      };
+      const body = JSON.stringify(payload);
+      if (body.length > 28 * 1024 * 1024) {
+        showToast('内容太大了（视频或音乐太大），先删掉大视频再试');
+        return;
+      }
+      const res = await fetch('/api/share', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data || !data.url) throw new Error((data && data.error) || ('HTTP ' + res.status));
+      input.value = data.url;
+      box.style.display = 'block';
+      showToast('专属链接已生成，复制发给对方吧');
+      if (IS_MOBILE && navigator.share) {
+        try { await navigator.share({ title: 'Merry Christmas', text: '送你一棵我定制的圣诞树', url: data.url }); } catch (e) {}
+      }
+    } catch (e) {
+      showToast('生成失败：' + (e && e.message ? e.message : e));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  });
+  document.getElementById('copyShareLinkBtn')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(input.value);
+      showToast('链接已复制');
+    } catch (e) {
+      input.select();
+      document.execCommand && document.execCommand('copy');
+      showToast('链接已选中，长按复制');
+    }
+  });
+  document.getElementById('openShareLinkBtn')?.addEventListener('click', () => {
+    if (input.value) window.open(input.value, '_blank');
+  });
+})();
 
 // Restore embedded gift payload if opened from an exported HTML file.
 // The payload <script> sits at the very end of the document, i.e. AFTER this
